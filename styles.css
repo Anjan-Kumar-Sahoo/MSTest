@@ -1,0 +1,599 @@
+/* ========================================================
+   CPSS IAF – COLOUR REACTION TEST
+   Minimal, High-Contrast Dark & Lavender Theme
+   ======================================================== */
+
+:root {
+  --bg-body: #08090d;
+  --bg-panel: #11131a;
+  --bg-card: #181b26;
+  --bg-subtle: #212433;
+  --border-muted: #272b3c;
+  --border-active: #b8b5ff;
+
+  --text-main: #ffffff;
+  --text-muted: #8d95a5;
+  --text-dim: #545b6d;
+
+  /* Accent */
+  --accent-lavender: #b8b5ff;
+  --accent-lavender-subtle: rgba(184, 181, 255, 0.12);
+
+  /* Status */
+  --status-green: #22c55e;
+  --status-green-bg: rgba(34, 197, 94, 0.15);
+  --status-red: #ef4444;
+  --status-red-bg: rgba(239, 68, 68, 0.15);
+
+  /* Answer Box Solid Colours */
+  --box-red: #e63946;
+  --box-yellow: #f4c414;
+  --box-orange: #ff7700;
+  --box-blue: #0091ff;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  touch-action: manipulation;
+  overflow-x: hidden;
+}
+
+/* Base Layout Wrapper */
+.app-layout {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+}
+
+/* View Screen Switcher */
+.view-screen {
+  display: none;
+  flex: 1;
+  width: 100%;
+  flex-direction: column;
+}
+
+.view-screen.active {
+  display: flex;
+}
+
+/* Card Panel (Start & Results) */
+.content-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-lg);
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: auto 0;
+}
+
+/* Header Sections */
+.header-section {
+  text-align: center;
+}
+
+.badge-tag {
+  display: inline-block;
+  background: var(--accent-lavender-subtle);
+  color: var(--accent-lavender);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 6px;
+}
+
+.main-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.sub-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  color: var(--text-muted);
+}
+
+/* Instructions Card */
+.instructions-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-heading {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--accent-lavender);
+  border-bottom: 1px solid var(--border-muted);
+  padding-bottom: 6px;
+}
+
+.rule-block {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+.rule-icon {
+  background: var(--bg-subtle);
+  color: var(--accent-lavender);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.highlight-red { color: var(--box-red); font-weight: 700; }
+.highlight-blue { color: var(--box-blue); font-weight: 700; }
+
+.rule-examples {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.example-chip {
+  background: var(--bg-body);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-sm);
+  padding: 5px 8px;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.mark-tick { color: var(--status-green); font-weight: 700; }
+.mark-cross { color: var(--status-red); font-weight: 700; }
+.text-red { color: var(--box-red); }
+.text-blue { color: var(--box-blue); }
+
+/* Buttons */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform 0.05s ease, filter 0.05s ease;
+  touch-action: manipulation;
+}
+
+.btn-primary {
+  background: var(--accent-lavender);
+  color: #08090d;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+  filter: brightness(0.9);
+}
+
+.btn-secondary {
+  background: var(--bg-subtle);
+  border-color: var(--border-muted);
+  color: var(--text-main);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+  background: var(--border-muted);
+}
+
+.shortcut-caption {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 0.74rem;
+  color: var(--text-dim);
+}
+
+/* ========================================================
+   GAMEPLAY SCREEN
+   ======================================================== */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  flex: 1;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+/* HUD Bar */
+.hud-bar {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 6px;
+}
+
+.hud-item {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-sm);
+  padding: 6px 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hud-item.timer-hud {
+  border-color: var(--border-active);
+  background: var(--accent-lavender-subtle);
+}
+
+.hud-label {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.hud-value {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.hud-timer {
+  color: var(--accent-lavender);
+}
+
+.text-green { color: var(--status-green) !important; }
+.text-red { color: var(--status-red) !important; }
+.text-lavender { color: var(--accent-lavender) !important; }
+
+/* Progress Track */
+.timer-bar-track {
+  width: 100%;
+  height: 3px;
+  background: var(--bg-panel);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.timer-bar-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--accent-lavender);
+  transition: width 0.1s linear;
+}
+
+/* Stimulus Display */
+.stimulus-wrapper {
+  flex: 1;
+  min-height: 120px;
+  max-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stimulus-box {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: border-color 0.05s ease;
+}
+
+.stimulus-text {
+  font-size: 3.2rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Minimal Subtle Feedback */
+.stimulus-box.feedback-correct {
+  border-color: var(--status-green);
+}
+
+.stimulus-box.feedback-wrong {
+  border-color: var(--status-red);
+}
+
+/* Instructions (WORD vs COLOUR) */
+.instructions-wrapper {
+  margin: 2px 0;
+}
+
+.instruction-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.instruction-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.05s, border-color 0.05s;
+}
+
+.instruction-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.instruction-state {
+  font-size: 1.05rem;
+  font-weight: 900;
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+}
+
+/* ACTIVE Instruction State */
+.instruction-card.state-active {
+  border-color: var(--status-green);
+  background: var(--status-green-bg);
+}
+
+.instruction-card.state-active .instruction-name {
+  color: #ffffff;
+}
+
+.instruction-card.state-active .instruction-state {
+  color: var(--status-green);
+}
+
+/* INACTIVE Instruction State */
+.instruction-card.state-inactive {
+  border-color: var(--border-muted);
+  background: var(--bg-panel);
+  opacity: 0.45;
+}
+
+.instruction-card.state-inactive .instruction-name {
+  color: var(--text-dim);
+}
+
+.instruction-card.state-inactive .instruction-state {
+  color: var(--status-red);
+}
+
+/* 4 Coloured Answer Boxes */
+.answer-grid-wrapper {
+  width: 100%;
+}
+
+.answer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+}
+
+.color-btn {
+  height: 78px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.04s ease, filter 0.04s ease;
+  touch-action: manipulation;
+}
+
+.color-btn:active {
+  transform: scale(0.97);
+  filter: brightness(1.15);
+}
+
+/* Specific Solid Button Colours */
+.box-red { background-color: var(--box-red); }
+.box-yellow { background-color: var(--box-yellow); }
+.box-orange { background-color: var(--box-orange); }
+.box-blue { background-color: var(--box-blue); }
+
+.color-label {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* Yellow box text with maximum contrast */
+.box-yellow .color-label {
+  color: #08090d;
+}
+
+.key-hint {
+  position: absolute;
+  top: 5px;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.box-yellow .key-hint {
+  color: #08090d;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+/* ========================================================
+   RESULTS SCREEN
+   ======================================================== */
+.results-panel {
+  text-align: center;
+}
+
+.score-summary-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-md);
+  padding: 18px 14px;
+}
+
+.summary-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.summary-score {
+  font-family: var(--font-mono);
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.summary-percentage {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-lavender);
+  margin-top: 4px;
+}
+
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.breakdown-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-sm);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.breakdown-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+}
+
+.breakdown-value {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.results-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ========================================================
+   COMPACT MOBILE OPTIMIZATIONS
+   ======================================================== */
+@media (max-width: 400px) {
+  .app-layout {
+    padding: 8px 10px;
+  }
+  .stimulus-text {
+    font-size: 2.6rem;
+  }
+  .color-btn {
+    height: 70px;
+  }
+  .color-label {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-height: 640px) {
+  .stimulus-wrapper {
+    min-height: 90px;
+    max-height: 120px;
+  }
+  .stimulus-text {
+    font-size: 2.2rem;
+  }
+  .color-btn {
+    height: 60px;
+  }
+  .color-label {
+    font-size: 1.05rem;
+  }
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#08090c">
+  <meta name="description" content="Colour Reaction Test - CPSS Indian Air Force Psychomotor Skill Practice">
+  <title>COLOUR REACTION TEST | CPSS – INDIAN AIR FORCE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- ==================== 1. START SCREEN (GameHome) ==================== -->
+    <main id="startScreen" class="view-screen active">
+      <div class="content-panel">
+        <header class="header-section">
+          <div class="badge-tag">PSYCHOMOTOR SKILL TEST</div>
+          <h1 class="main-title">COLOUR REACTION TEST</h1>
+          <div class="sub-title">CPSS – INDIAN AIR FORCE</div>
+        </header>
+
+        <section class="instructions-card" aria-label="Game Rules">
+          <h2 class="section-heading">HOW TO PLAY (60 SECONDS)</h2>
+          
+          <div class="rule-block">
+            <div class="rule-icon">1</div>
+            <div class="rule-text">
+              <strong>Stimulus:</strong> A colour word appears in the centre, rendered in a font ink colour (e.g. <span class="highlight-red">RED</span> displayed in <span class="highlight-blue">BLUE</span>).
+            </div>
+          </div>
+
+          <div class="rule-block">
+            <div class="rule-icon">2</div>
+            <div class="rule-text">
+              <strong>Instruction:</strong> Look at the two instruction cards below the stimulus:
+              <div class="rule-examples">
+                <div class="example-chip">
+                  <span class="mark-tick">✓</span> WORD &nbsp; <span class="mark-cross">✗</span> COLOUR &nbsp;&rarr;&nbsp; Select <strong class="text-red">RED</strong> (the Word)
+                </div>
+                <div class="example-chip">
+                  <span class="mark-cross">✗</span> WORD &nbsp; <span class="mark-tick">✓</span> COLOUR &nbsp;&rarr;&nbsp; Select <strong class="text-blue">BLUE</strong> (the Font Colour)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rule-block">
+            <div class="rule-icon">3</div>
+            <div class="rule-text">
+              <strong>Speed:</strong> Tapping any colour box records your answer immediately and shows the next question. Attempt as many as you can in <strong>60 seconds</strong>.
+            </div>
+          </div>
+        </section>
+
+        <div class="action-footer">
+          <button id="startBtn" class="btn btn-primary" type="button">
+            START TEST
+          </button>
+          <div class="shortcut-caption">
+            Desktop shortcut: Keys <strong>1, 2, 3, 4</strong> or <strong>R, Y, O, B</strong>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== 2. GAMEPLAY SCREEN ==================== -->
+    <main id="gameScreen" class="view-screen">
+      <div class="game-container">
+        
+        <!-- Live HUD Bar (GameTimer & Counters) -->
+        <header class="hud-bar">
+          <div class="hud-item timer-hud">
+            <span class="hud-label">TIME</span>
+            <span id="timerDisplay" class="hud-value hud-timer">60s</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">ATTEMPTED</span>
+            <span id="liveAttempted" class="hud-value">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">CORRECT</span>
+            <span id="liveCorrect" class="hud-value text-green">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">WRONG</span>
+            <span id="liveWrong" class="hud-value text-red">0</span>
+          </div>
+        </header>
+
+        <!-- Linear Progress Track -->
+        <div class="timer-bar-track" aria-hidden="true">
+          <div id="timerProgressFill" class="timer-bar-fill"></div>
+        </div>
+
+        <!-- Center Stimulus Display -->
+        <section class="stimulus-wrapper" aria-live="polite">
+          <div id="stimulusBox" class="stimulus-box">
+            <span id="stimulusText" class="stimulus-text">READY</span>
+          </div>
+        </section>
+
+        <!-- Instruction Indicators (WORD vs COLOUR) -->
+        <section class="instructions-wrapper" aria-label="Active Instruction">
+          <div class="instruction-grid">
+            <!-- WORD CARD -->
+            <div id="wordCard" class="instruction-card">
+              <span class="instruction-name">WORD</span>
+              <span id="wordStatus" class="instruction-state">
+                <span class="status-symbol">✓</span>
+              </span>
+            </div>
+
+            <!-- COLOUR CARD -->
+            <div id="colourCard" class="instruction-card">
+              <span class="instruction-name">COLOUR</span>
+              <span id="colourStatus" class="instruction-state">
+                <span class="status-symbol">✗</span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 Coloured Answer Boxes (ColourAnswerGrid) -->
+        <section class="answer-grid-wrapper" aria-label="Answer Options">
+          <div class="answer-grid">
+            <button id="btnRed" class="color-btn box-red" data-color="RED" type="button" aria-label="Select Red">
+              <span class="color-label">RED</span>
+              <span class="key-hint">1</span>
+            </button>
+            <button id="btnYellow" class="color-btn box-yellow" data-color="YELLOW" type="button" aria-label="Select Yellow">
+              <span class="color-label">YELLOW</span>
+              <span class="key-hint">2</span>
+            </button>
+            <button id="btnOrange" class="color-btn box-orange" data-color="ORANGE" type="button" aria-label="Select Orange">
+              <span class="color-label">ORANGE</span>
+              <span class="key-hint">3</span>
+            </button>
+            <button id="btnBlue" class="color-btn box-blue" data-color="BLUE" type="button" aria-label="Select Blue">
+              <span class="color-label">BLUE</span>
+              <span class="key-hint">4</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ==================== 3. RESULTS SCREEN (GameResults) ==================== -->
+    <main id="resultsScreen" class="view-screen">
+      <div class="content-panel results-panel">
+        <header class="header-section">
+          <div class="badge-tag">TEST COMPLETED</div>
+          <h1 class="main-title">PERFORMANCE SUMMARY</h1>
+          <div class="sub-title">CPSS – INDIAN AIR FORCE</div>
+        </header>
+
+        <!-- Score Summary Panel -->
+        <section class="score-summary-card">
+          <div class="summary-label">OVERALL SCORE</div>
+          <div class="summary-score" id="resScoreRatio">0 / 0</div>
+          <div class="summary-percentage" id="resPercentage">Accuracy: 0.0%</div>
+        </section>
+
+        <!-- Breakdown Grid -->
+        <section class="breakdown-grid" aria-label="Detailed Statistics">
+          <div class="breakdown-item">
+            <span class="breakdown-label">ATTEMPTED</span>
+            <span id="resAttempted" class="breakdown-value">0</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="breakdown-label">CORRECT</span>
+            <span id="resCorrect" class="breakdown-value text-green">0</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="breakdown-label">WRONG</span>
+            <span id="resWrong" class="breakdown-value text-red">0</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="breakdown-label">AVG SPEED</span>
+            <span id="resAvgSpeed" class="breakdown-value text-lavender">0 ms</span>
+          </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <div class="results-actions">
+          <button id="playAgainBtn" class="btn btn-primary" type="button">
+            PLAY AGAIN
+          </button>
+          <button id="resetHomeBtn" class="btn btn-secondary" type="button">
+            RESET / HOME
+          </button>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="gameLogic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
