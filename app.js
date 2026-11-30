@@ -199,17 +199,29 @@
   buttons.playAgain.addEventListener('click', startGame);
   buttons.resetHome.addEventListener('click', resetToHome);
 
-  // Fast Touch & Pointerdown on Colour Buttons
+  // Track timestamp of last pointerdown to prevent trailing click events from double-triggering
+  let lastPointerDownTime = 0;
+
+  // Touch & Click on Colour Buttons with Synthetic Click Suppression
   Object.keys(buttons.color).forEach(colorId => {
     const btn = buttons.color[colorId];
 
+    // Primary: pointerdown fires on immediate touch or mouse press
     btn.addEventListener('pointerdown', (e) => {
+      // Ignore right clicks or secondary buttons
+      if (e.button !== undefined && e.button !== 0) return;
+      lastPointerDownTime = performance.now();
       e.preventDefault();
       handleAnswer(colorId);
     });
 
+    // Fallback: click is used ONLY for keyboard activation (e.g. Tab + Space/Enter)
+    // Suppress if preceded by a pointerdown within 500ms (mouse/touch release)
     btn.addEventListener('click', (e) => {
       e.preventDefault();
+      if (performance.now() - lastPointerDownTime < 500) {
+        return; // Ignore synthetic click generated upon releasing pointer
+      }
       handleAnswer(colorId);
     });
   });
@@ -217,6 +229,9 @@
   // Desktop Keyboard Shortcuts
   window.addEventListener('keydown', (e) => {
     if (session.status === 'RUNNING') {
+      // Prevent holding a key down from spamming answers
+      if (e.repeat) return;
+
       const key = e.key.toUpperCase();
       if (key === '1' || key === 'R' || e.code === 'ArrowUp' || key === 'W') {
         e.preventDefault();

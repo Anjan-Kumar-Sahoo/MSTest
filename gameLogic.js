@@ -117,7 +117,7 @@
       }
 
       // Race condition & synthetic bounce guard
-      if (timestamp - this.lastSubmitTimestamp < MIN_TAP_INTERVAL_MS) {
+      if (this.lastSubmitTimestamp > 0 && (timestamp - this.lastSubmitTimestamp < MIN_TAP_INTERVAL_MS)) {
         return { accepted: false, reason: 'DUPLICATE_TAP_IGNORED' };
       }
       this.lastSubmitTimestamp = timestamp;
